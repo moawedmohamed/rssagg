@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: rssagg-postgres
+    restart: always
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: moawed2005
+      POSTGRES_DB: rssagg_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: rssagg-pgadmin
+    restart: always
+    ports:
+      - "8085:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: moawed@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: moawed2005
+
+  mysql:
+    image: mysql:8.0
+    container_name: rssagg-mysql
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: moawed2005
+      MYSQL_DATABASE: rssagg_db
+      MYSQL_USER: moawed
+      MYSQL_PASSWORD: moawed2005
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  mongo:
+    image: mongo:7
+    container_name: rssagg-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: moawed
+      MONGO_INITDB_ROOT_PASSWORD: moawed2005
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: rssagg-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass moawed2005
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  mysql_data:
+  mongo_data:
+  redis_data:
